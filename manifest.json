@@ -1,0 +1,26 @@
+{
+  "name": "Fork Runner",
+  "short_name": "Fork Runner",
+  "description": "Catch food with your fork, dodge the mushrooms!",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "portrait-primary",
+  "background_color": "#416900",
+  "theme_color": "#416900",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": ["games"],
+  "lang": "en"
+}

@@ -1,0 +1,12 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <rect width="256" height="256" rx="30" ry="30" fill="#416900"/>
+  <!-- Fork sprite scaled 4× (48×15 → 192×60), centered in 256×256 -->
+  <g transform="translate(32,98) scale(4)" fill="#BAE286">
+    <path d="M22 3L22 12L0 12L0 3Z"/>
+    <path d="M27 3L27 12L24 12L24 3Z"/>
+    <path d="M48 0L48 3L30 3L30 0Z"/>
+    <path d="M48 6L48 9L27 9L27 6Z"/>
+    <path d="M48 12L48 15L30 15L30 12Z"/>
+    <path d="M36 0L36 15L30 15L30 0Z"/>
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+<svg width="26" height="23" viewBox="0 0 26 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 2H22V13H16V2Z" fill="#BAE286"/>
+<path d="M22 4H24V11H22V4Z" fill="#BAE286"/>
+<path d="M10 6H16V19H10V6Z" fill="#BAE286"/>
+<path d="M4 2H10V6H4V2Z" fill="#BAE286"/>
+<path d="M2 4H12V6H2V4Z" fill="#BAE286"/>
+<path d="M2 6H10V11H2V6Z" fill="#BAE286"/>
+<path d="M4 11H10V13H4V11Z" fill="#BAE286"/>
+<path d="M6 13H10V15H6V13Z" fill="#BAE286"/>
+<path d="M8 15H10V17H8V15Z" fill="#BAE286"/>
+<path d="M16 13H20V15H16V13Z" fill="#BAE286"/>
+<path d="M16 15H18V17H16V15Z" fill="#BAE286"/>
+<path d="M12 19H14V21H12V19Z" fill="#BAE286"/>
+<path d="M14 4H16V6H14V4Z" fill="#BAE286"/>
+<rect y="4.00006" width="2" height="7" fill="#416900"/>
+<rect x="4" y="2.00006" width="2" height="6" transform="rotate(-90 4 2.00006)" fill="#416900"/>
+<path d="M2 11H4V13H2V11Z" fill="#416900"/>
+<rect x="4" y="13.0001" width="2" height="2" fill="#416900"/>
+<rect x="6" y="15.0001" width="2" height="2" fill="#416900"/>
+<rect x="8" y="17.0001" width="2" height="2" fill="#416900"/>
+<rect x="10" y="19.0001" width="2" height="2" fill="#416900"/>
+<rect x="2" y="2.00006" width="2" height="2" fill="#416900"/>
+<rect x="10" y="2.00006" width="2" height="2" fill="#416900"/>
+<rect width="2" height="7" transform="matrix(-1 0 0 1 26 4.00006)" fill="#416900"/>
+<rect width="2" height="6" transform="matrix(4.37114e-08 -1 -1 -4.37114e-08 22 2.00006)" fill="#416900"/>
+<rect width="2" height="2" transform="matrix(-1 0 0 1 24 11.0001)" fill="#416900"/>
+<rect width="2" height="2" transform="matrix(-1 0 0 1 22 13.0001)" fill="#416900"/>
+<rect width="2" height="2" transform="matrix(-1 0 0 1 20 15.0001)" fill="#416900"/>
+<rect width="2" height="2" transform="matrix(-1 0 0 1 18 17.0001)" fill="#416900"/>
+<rect width="2" height="2" transform="matrix(-1 0 0 1 16 19.0001)" fill="#416900"/>
+<rect width="2" height="2" transform="matrix(-1 0 0 1 14 21.0001)" fill="#416900"/>
+<rect width="2" height="2" transform="matrix(-1 0 0 1 24 2.00006)" fill="#416900"/>
+<rect width="2" height="2" transform="matrix(-1 0 0 1 16 2.00006)" fill="#416900"/>
+<rect width="2" height="2" transform="matrix(-1 0 0 1 14 4.00006)" fill="#416900"/>
+</svg>
