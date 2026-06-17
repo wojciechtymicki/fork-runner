@@ -198,7 +198,7 @@ function drawButton(bx,by,label,sz=12) {
   // Inner side highlights
   ctx.fillStyle=BTN_SIDE;ctx.fillRect(bx+3,by+6,3,34);
   ctx.fillStyle=BTN_SIDE;ctx.fillRect(bx+148,by+6,3,34);
-  ps(sz, label, bx+77, by+6+17, DARKER, 'center','middle');
+  ps(sz, label.toUpperCase(), bx+77, by+6+17, DARKER, 'center','middle');
 }
 
 // Game-over modal background (228×246, Figma node 1306-20269)
@@ -234,7 +234,7 @@ function drawModalButton(bx,by,label) {
   ctx.fillStyle=DARKER;  ctx.fillRect(bx+3,by+48,148,3);
   ctx.fillStyle=BTN_SIDE;ctx.fillRect(bx+3,by+6,3,34);
   ctx.fillStyle=BTN_SIDE;ctx.fillRect(bx+148,by+6,3,34);
-  ps(12, label, bx+77, by+6+17, DARKER,'center','middle');
+  ps(12, label.toUpperCase(), bx+77, by+6+17, DARKER,'center','middle');
 }
 
 function sprC(name,cx,cy) {
@@ -361,7 +361,7 @@ function drawSplash() {
 
   ps(26, 'FORK RUNNER', W/2+2, 431+2, DARKER, 'center','top');
   ps(26, 'FORK RUNNER', W/2,   431,   DARK,   'center','top');
-  drawButton(132, 701, 'Tap to Start', 14);
+  drawButton(132, 701, 'Start', 14);
   ps(16, 'High Scores', W/2, 797, DARK, 'center','top');
   J10sm('v0.1', W/2, 863, MID, 'center','top');
 }
