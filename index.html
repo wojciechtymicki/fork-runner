@@ -251,8 +251,7 @@ let gs = {
   lives:3, immortalTimer:0,
   forkY:GAME_Y+GAME_H/2,
   items:[], particles:[],
-  spawnTimer:0, spawnInterval:1.5, gameSpeed:1,
-  difficulty:0, gameTime:0, highScores:[],
+  spawnTimer:0, gameTime:0, highScores:[],
 };
 function loadScores() {
   try { gs.highScores=JSON.parse(localStorage.getItem('fr_hs')||'[]'); }
@@ -270,8 +269,7 @@ function startGame() {
   gs.score=0; gs.multiplier=1; gs.lastType=null; gs.comboCount=0;
   gs.lives=3; gs.immortalTimer=0;
   gs.forkY=GAME_Y+GAME_H/2; gs.items=[]; gs.particles=[];
-  gs.spawnTimer=0; gs.spawnInterval=1.5; gs.gameSpeed=1;
-  gs.difficulty=0; gs.gameTime=0;
+  gs.spawnTimer=0; gs.gameTime=0;
   loadScores(); gs.screen='playing';
 }
 
@@ -464,15 +462,28 @@ function drawHighScores() {
   J10sm('v0.1', W/2, 863, MID,'center','top');
 }
 
+// ── PROGRESSIVE DIFFICULTY ────────────────────────────────────────────────────
+// Phase 1 — Speed: +10% every 200 pts, cap 2.5×
+function speedMult() {
+  return Math.min(2.5, 1 + Math.floor(gs.score / 200) * 0.1);
+}
+// Phase 2 — Spawn interval: 1.5s → 0.6s as score climbs (reaches min ~4500 pts)
+function spawnInterval() {
+  return Math.max(0.6, 1.5 - gs.score / 4500);
+}
+// Phase 3 — Mushroom ratio: 10% base, +5% per 1000 pts, cap 35%
+function mushroomChance() {
+  return Math.min(0.35, 0.10 + Math.floor(gs.score / 1000) * 0.05);
+}
+
 // ── GAME LOGIC ────────────────────────────────────────────────────────────────
 function spawnItem() {
-  const mc=0.12+gs.difficulty*0.04;
-  const type=Math.random()<mc?'Mushroom':FOOD_TYPES[Math.floor(Math.random()*FOOD_TYPES.length)];
+  const type=Math.random()<mushroomChance()?'Mushroom':FOOD_TYPES[Math.floor(Math.random()*FOOD_TYPES.length)];
   const s=ITEM_SIZES[type], margin=s.h/2+4;
   const y=GAME_Y+margin+Math.random()*(GAME_H-margin*2);
   const r=Math.random();
   const baseSpd=r<0.33?80:r<0.66?130:190;
-  gs.items.push({type,x:GAME_X+GAME_W+s.w/2+4,y,speed:(baseSpd+Math.random()*30)*gs.gameSpeed});
+  gs.items.push({type,x:GAME_X+GAME_W+s.w/2+4,y,speed:(baseSpd+Math.random()*30)*speedMult()});
 }
 function forkRect(){const s=ITEM_SIZES['fork'];return{x:FORK_X-s.w/2,y:gs.forkY-s.h/2,w:s.w,h:s.h};}
 function itemRect(item){const s=ITEM_SIZES[item.type];if(!s)return null;return{x:item.x-s.w/2,y:item.y-s.h/2,w:s.w,h:s.h};}
@@ -482,10 +493,7 @@ function updateGame(dt) {
   gs.gameTime+=dt;
   if(gs.immortalTimer>0) gs.immortalTimer-=dt;
   gs.spawnTimer+=dt;
-  gs.difficulty=Math.min(2.5,gs.gameTime/45);
-  gs.gameSpeed=1+gs.difficulty*0.6;
-  gs.spawnInterval=Math.max(0.6,1.5-gs.difficulty*0.28);
-  if(gs.spawnTimer>=gs.spawnInterval){gs.spawnTimer=0;spawnItem();}
+  if(gs.spawnTimer>=spawnInterval()){gs.spawnTimer=0;spawnItem();}
 
   const fr=forkRect();
   for(let i=gs.items.length-1;i>=0;i--){
