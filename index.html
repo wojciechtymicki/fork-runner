@@ -245,20 +245,20 @@ function sprC(name,cx,cy) {
 }
 
 // ── SPLASH HERO ANIMATION ─────────────────────────────────────────────────────
-// Clipping rect for the hero zone (inner bg top → just above the title)
-const HERO_X=12, HERO_Y=82, HERO_W=388, HERO_H=348;
+// 150 px hero zone, vertically centred between inner-bg top and the title
+const HERO_X=12, HERO_Y=187, HERO_W=388, HERO_H=150;
 
 let splashStars = null;
 function initSplashStars() {
   splashStars = [];
+  // bigger dots move slower — dreamy floating-through-space feel
   // [count, baseSpeed px/s, dot size px]
-  // three layers — far (slow, tiny) / mid / near (fast, big)
-  [[32, 20, 1], [18, 52, 2], [8, 98, 3]].forEach(([n, spd, sz]) => {
+  [[30, 30, 1], [16, 16, 2], [7, 7, 3]].forEach(([n, spd, sz]) => {
     for(let i=0; i<n; i++) {
       splashStars.push({
         x: HERO_X + Math.random() * HERO_W,
         y: HERO_Y + 4 + Math.random() * (HERO_H - 8),
-        speed: spd * (0.75 + Math.random() * 0.5),
+        speed: spd * (0.8 + Math.random() * 0.4),
         size: sz,
       });
     }
@@ -323,10 +323,10 @@ function drawSplash() {
     }
   }
 
-  // Layer 2 — pulsing cross sparkles (Figma accent positions)
+  // Layer 2 — pulsing cross sparkles (within the 150px zone)
   const SPARKS = [
-    [343,220],[203,184],[90,271],[297,309],
-    [189,324],[25,217],[325,276],[44,314],
+    [343,205],[60,198],[340,290],[80,300],
+    [25,250],[365,230],[140,192],[290,320],
   ];
   ctx.fillStyle = DARK;
   SPARKS.forEach(([sx,sy]) => {
@@ -336,9 +336,9 @@ function drawSplash() {
     }
   });
 
-  // Layer 3 — fork with gentle float (±8 px, ~5.7 s period)
-  const forkY = (184+65+7) + Math.sin(t * 1.1) * 8;
-  sprC('fork', 15+217+24, forkY);
+  // Layer 3 — fork centred, gentle float (±8 px, ~5.7 s period)
+  const forkY = (HERO_Y + HERO_H/2) + Math.sin(t * 1.1) * 8;
+  sprC('fork', W/2, forkY);
 
   ctx.restore();
   // ── End hero zone ─────────────────────────────────────────────────────────
