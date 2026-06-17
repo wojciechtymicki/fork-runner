@@ -288,12 +288,29 @@ function loadScores() {
   try { gs.highScores=JSON.parse(localStorage.getItem('fr_hs')||'[]'); }
   catch { gs.highScores=[]; }
 }
+async function fetchGlobalScores() {
+  try {
+    const r = await fetch('/api/scores');
+    if (!r.ok) return;
+    const data = await r.json();
+    if (Array.isArray(data) && data.length > 0) {
+      gs.highScores = data;
+      localStorage.setItem('fr_hs', JSON.stringify(data));
+    }
+  } catch {}
+}
 function saveScore() {
   loadScores();
   gs.highScores.push({name:gs.playerName, score:gs.score});
   gs.highScores.sort((a,b)=>b.score-a.score);
   gs.highScores=gs.highScores.slice(0,50);
   localStorage.setItem('fr_hs', JSON.stringify(gs.highScores));
+  // fire-and-forget to global leaderboard
+  fetch('/api/score', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({name:gs.playerName, score:gs.score}),
+  }).catch(()=>{});
 }
 function topScore() { return gs.highScores.length?gs.highScores[0].score:0; }
 function startGame() {
@@ -590,7 +607,7 @@ function onDown(e) {
   const {cx,cy}=getXY(e), {x,y}=toCanvas(cx,cy);
   if(gs.screen==='splash'){
     if(hit(x,y,132,701,154,51)){gs.screen='name';setTimeout(()=>nameInput.focus(),80);}
-    else if(hit(x,y,90,793,230,28)){loadScores();gs.screen='highscores';}
+    else if(hit(x,y,90,793,230,28)){loadScores();gs.screen='highscores';fetchGlobalScores();}
     return;
   }
   if(gs.screen==='name'){
@@ -605,7 +622,7 @@ function onDown(e) {
   }
   if(gs.screen==='gameover'){
     if(hit(x,y,93+33,360+110,154,51)) startGame();
-    else if(hit(x,y,93+30,360+190,168,28)){loadScores();gs.screen='highscores';}
+    else if(hit(x,y,93+30,360+190,168,28)){loadScores();gs.screen='highscores';fetchGlobalScores();}
     return;
   }
   if(gs.screen==='highscores'){
@@ -667,6 +684,7 @@ function loop(now) {
 
 // ── INIT ──────────────────────────────────────────────────────────────────────
 loadScores();
+fetchGlobalScores();
 // PWA service worker
 if('serviceWorker' in navigator) {
   window.addEventListener('load', ()=>{
