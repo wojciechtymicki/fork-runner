@@ -244,6 +244,37 @@ function sprC(name,cx,cy) {
   ctx.drawImage(img, Math.round(cx-s.w/2), Math.round(cy-s.h/2));
 }
 
+// ── SPLASH HERO ANIMATION ─────────────────────────────────────────────────────
+// Clipping rect for the hero zone (inner bg top → just above the title)
+const HERO_X=12, HERO_Y=82, HERO_W=388, HERO_H=348;
+
+let splashStars = null;
+function initSplashStars() {
+  splashStars = [];
+  // [count, baseSpeed px/s, dot size px]
+  // three layers — far (slow, tiny) / mid / near (fast, big)
+  [[32, 20, 1], [18, 52, 2], [8, 98, 3]].forEach(([n, spd, sz]) => {
+    for(let i=0; i<n; i++) {
+      splashStars.push({
+        x: HERO_X + Math.random() * HERO_W,
+        y: HERO_Y + 4 + Math.random() * (HERO_H - 8),
+        speed: spd * (0.75 + Math.random() * 0.5),
+        size: sz,
+      });
+    }
+  });
+}
+function updateSplashStars(dt) {
+  if(!splashStars) initSplashStars();
+  for(const s of splashStars) {
+    s.x -= s.speed * dt;
+    if(s.x + s.size < HERO_X) {
+      s.x = HERO_X + HERO_W + s.size;
+      s.y = HERO_Y + 4 + Math.random() * (HERO_H - 8);
+    }
+  }
+}
+
 // ── GAME STATE ────────────────────────────────────────────────────────────────
 let gs = {
   screen:'splash', playerName:'',
@@ -276,27 +307,45 @@ function startGame() {
 // ── SCREENS ───────────────────────────────────────────────────────────────────
 function drawSplash() {
   drawBg();
-  const t=Date.now()/1000;
-  // Sparkles (from Figma hero animation vectors, 15+82=97 base y offset)
-  const sparks=[[15+328,184+36],[15+188,184+0],[15+75,184+87],[15+282,184+125],
-                [15+174,184+140],[15+10,184+33],[15+310,184+92],[15+29,184+130]];
-  ctx.fillStyle=DARK;
-  sparks.forEach(([sx,sy])=>{
-    if(Math.sin(t*1.8+sx*0.07)>0.2){
-      ctx.fillRect(sx+1,sy,2,6); ctx.fillRect(sx-1,sy+2,6,2);
+  const t = Date.now()/1000;
+
+  // ── Hero zone (clipped so nothing bleeds into the title) ──────────────────
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(HERO_X, HERO_Y, HERO_W, HERO_H);
+  ctx.clip();
+
+  // Layer 1 — parallax star field (3 depth layers)
+  if(splashStars) {
+    for(const s of splashStars) {
+      ctx.fillStyle = s.size === 3 ? DARKER : DARK;
+      ctx.fillRect(Math.round(s.x), Math.round(s.y), s.size, s.size);
+    }
+  }
+
+  // Layer 2 — pulsing cross sparkles (Figma accent positions)
+  const SPARKS = [
+    [343,220],[203,184],[90,271],[297,309],
+    [189,324],[25,217],[325,276],[44,314],
+  ];
+  ctx.fillStyle = DARK;
+  SPARKS.forEach(([sx,sy]) => {
+    if(Math.sin(t * 1.8 + sx * 0.07) > 0.2) {
+      ctx.fillRect(sx+1, sy,   2, 6);
+      ctx.fillRect(sx-1, sy+2, 6, 2);
     }
   });
-  // Fork hero (Figma: vector at x=217,y=65 within hero frame at x=15,y=184)
-  sprC('fork', 15+217+24, 184+65+7);
 
-  // Title shadow then main (Jersey 10 34px, centered)
+  // Layer 3 — fork with gentle float (±8 px, ~5.7 s period)
+  const forkY = (184+65+7) + Math.sin(t * 1.1) * 8;
+  sprC('fork', 15+217+24, forkY);
+
+  ctx.restore();
+  // ── End hero zone ─────────────────────────────────────────────────────────
+
   J10xl('FORK RUNNER', W/2+2, 431+2, DARKER, 'center','top');
   J10xl('FORK RUNNER', W/2,   431,   DARK,   'center','top');
-
-  // Button (Figma: x=132, y=701)
   drawButton(132, 701, 'Tap to Start');
-
-  // High Scores link (Figma: x=136,y=797,w=138)
   J25('High Scores', W/2, 797, DARK, 'center','top');
   J10sm('v0.1', W/2, 863, MID, 'center','top');
 }
@@ -603,7 +652,7 @@ function loop(now) {
   prevTime=now;
   ctx.clearRect(0,0,W,H);
   switch(gs.screen) {
-    case 'splash':     drawSplash();     break;
+    case 'splash':     updateSplashStars(dt); drawSplash(); break;
     case 'name':       drawNameScreen(); break;
     case 'playing':
       updateGame(dt);
