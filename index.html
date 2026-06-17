@@ -181,7 +181,7 @@ function drawPanel(x,y,w,h) {
 
 // Pixel-perfect Figma button (154×51)
 // Exact Figma node 1306-20730: 6-color pixel system
-function drawButton(bx,by,label) {
+function drawButton(bx,by,label,sz=12) {
   // Face background
   ctx.fillStyle=MID;     ctx.fillRect(bx+3,by+6,148,36);
   // Outer left/right strips
@@ -198,8 +198,7 @@ function drawButton(bx,by,label) {
   // Inner side highlights
   ctx.fillStyle=BTN_SIDE;ctx.fillRect(bx+3,by+6,3,34);
   ctx.fillStyle=BTN_SIDE;ctx.fillRect(bx+148,by+6,3,34);
-  // Label — Jersey 10 22px, #304d02, centered in face (x=3..150, y=6..42)
-  J10b(label, bx+77, by+6+17, DARKER, 'center','middle');
+  ps(sz, label, bx+77, by+6+17, DARKER, 'center','middle');
 }
 
 // Game-over modal background (228×246, Figma node 1306-20269)
@@ -235,7 +234,7 @@ function drawModalButton(bx,by,label) {
   ctx.fillStyle=DARKER;  ctx.fillRect(bx+3,by+48,148,3);
   ctx.fillStyle=BTN_SIDE;ctx.fillRect(bx+3,by+6,3,34);
   ctx.fillStyle=BTN_SIDE;ctx.fillRect(bx+148,by+6,3,34);
-  ps(8, label, bx+77, by+6+17, DARKER,'center','middle');
+  ps(12, label, bx+77, by+6+17, DARKER,'center','middle');
 }
 
 function sprC(name,cx,cy) {
@@ -360,21 +359,21 @@ function drawSplash() {
   ctx.restore();
   // ── End hero zone ─────────────────────────────────────────────────────────
 
-  ps(24, 'FORK RUNNER', W/2+2, 431+2, DARKER, 'center','top');
-  ps(24, 'FORK RUNNER', W/2,   431,   DARK,   'center','top');
-  drawButton(132, 701, 'Tap to Start');
-  J25('High Scores', W/2, 797, DARK, 'center','top');
+  ps(26, 'FORK RUNNER', W/2+2, 431+2, DARKER, 'center','top');
+  ps(26, 'FORK RUNNER', W/2,   431,   DARK,   'center','top');
+  drawButton(132, 701, 'Tap to Start', 14);
+  ps(16, 'High Scores', W/2, 797, DARK, 'center','top');
   J10sm('v0.1', W/2, 863, MID, 'center','top');
 }
 
 function drawNameScreen() {
   drawBg();
   // "Player Name" label (Figma: x=47,y=146,w=316 → centered)
-  J25('Player Name', W/2, 146, DARK,'center','top');
+  ps(16, 'Player Name', W/2, 146, DARK,'center','top');
 
-  // Name display — Press Start 2P 16px, centered
+  // Name display — Press Start 2P 26px, centered
   ctx.save();
-  ctx.font="16px "+PS_FONT; ctx.fillStyle=DARK;
+  ctx.font="26px "+PS_FONT; ctx.fillStyle=DARK;
   ctx.textAlign='center'; ctx.textBaseline='top';
   ctx.fillText(gs.playerName, W/2, 430);
   const nw=ctx.measureText(gs.playerName).width;
@@ -383,7 +382,7 @@ function drawNameScreen() {
   // Cursor blink
   if(Math.floor(Date.now()/500)%2===0) {
     ctx.fillStyle=DARK;
-    ctx.fillRect(Math.round(W/2+nw/2+3), 430, 3, 18);
+    ctx.fillRect(Math.round(W/2+nw/2+3), 430, 3, 30);
   }
 
   // Input bar centered under name text
@@ -397,20 +396,20 @@ function drawNameScreen() {
 
 function drawPlayChrome() {
   // Header (Figma: header frame x=7,y=55,w=393,h=17)
-  J25('FORK RUNNER', 11,  HEADER_Y, MID,'left','top');
-  J25('CLOSE',       310, HEADER_Y, MID,'left','top');
-  J25('×',           388, HEADER_Y, MID,'left','top');
+  ps(12, 'FORK RUNNER', 11,  HEADER_Y, MID,'left','top');
+  ps(12, 'CLOSE',       310, HEADER_Y, MID,'left','top');
+  ps(16, '×',           388, HEADER_Y, MID,'left','top');
 
   // Best score bar (Figma: BEST_Y=100)
-  J25('Best Score',    28,  BEST_Y+1, DARK,'left','top');
-  J10(pad6(topScore()),272, BEST_Y+1, DARK,'left','top');
+  J25('Best Score',       28,  BEST_Y+1, DARK,'left','top');
+  ps(8, pad6(topScore()), 272, BEST_Y+1, DARK,'left','top');
   drawPattern(28+80, BEST_Y+1, 272-(28+80)-6, DARK);
 
   // Score panel
   drawPanel(SCORE_X, SCORE_Y, SCORE_W, SCORE_H);
-  // Score panel text — vertically centred in 54px panel (inner h≈46px → (46-10)/2=18px top padding)
-  J10('SCORE',        SCORE_X+9,   SCORE_Y+22, DARK);
-  J10(pad6(gs.score), SCORE_X+120, SCORE_Y+22, DARK);
+  // Score panel text — vertically centred in 54px panel
+  ps(12, 'SCORE',        SCORE_X+9,   SCORE_Y+22, DARK);
+  ps(12, pad6(gs.score), SCORE_X+120, SCORE_Y+22, DARK);
   if(gs.multiplier>1)
     J25('x'+gs.multiplier, SCORE_X+248, SCORE_Y+24, DARK);
 
@@ -423,9 +422,9 @@ function drawPlayChrome() {
 
   // Drag pad
   drawPanel(DRAG_X, DRAG_Y, DRAG_W, DRAG_H);
-  // Drag pad hint — centred, 2 lines of Press Start 2P 8px (line-height ~18px)
-  J25('drag up & down', W/2, DRAG_Y+90,    MID,'center','top');
-  J25('to move fork',   W/2, DRAG_Y+90+20, MID,'center','top');
+  // Drag pad hint — centred, 2 lines at 7px
+  J10sm('drag up & down', W/2, DRAG_Y+90,    MID,'center','top');
+  J10sm('to move fork',   W/2, DRAG_Y+90+20, MID,'center','top');
 
   J10sm('v0.1', W/2, 863, MID,'center','top');
 }
@@ -467,18 +466,18 @@ function drawGameOver() {
   const mx=93, my=360;
   drawGameOverModal(mx,my);
 
-  // "GAME OVER" — Press Start 2P 16px, LITE, centred in 228px modal
-  J10xl('GAME OVER', mx+114, my+40, LITE,'center','top');
+  // "GAME OVER" — 14px, LITE, centred
+  ps(14, 'GAME OVER', mx+114, my+40, LITE,'center','top');
 
-  // Score row — 8px, MID
-  J10b('SCORE',        mx+114, my+80, MID,'center','top');
-  J10b(pad6(gs.score), mx+114, my+100,MID,'center','top');
+  // Score row — 12px, MID
+  ps(12, 'SCORE',        mx+114, my+80,  MID,'center','top');
+  ps(12, pad6(gs.score), mx+114, my+100, MID,'center','top');
 
-  // Button (Figma: button frame at x=33.5,y=110 within modal)
+  // Button
   drawModalButton(mx+33, my+110, 'Tap to Retry');
 
-  // High Scores link (Figma: text at x=126,y=557 on overlay — relative to modal: y=557-360=197)
-  J25('High Scores', mx+114, my+194, MID,'center','top');
+  // High Scores link — 12px
+  ps(12, 'High Scores', mx+114, my+194, MID,'center','top');
 }
 
 function drawHighScores() {
@@ -486,13 +485,13 @@ function drawHighScores() {
   // Fork (Figma: vector x=230,y=113 within 412×917 frame)
   sprC('fork', 230+24, 113+7);
 
-  // Header (same as play screen)
-  J25('FORK RUNNER', 11,  55, MID,'left','top');
-  J25('CLOSE',       310, 55, MID,'left','top');
-  J25('×',           388, 55, MID,'left','top');
+  // Header
+  ps(12, 'FORK RUNNER', 11,  55, MID,'left','top');
+  ps(12, 'CLOSE',       310, 55, MID,'left','top');
+  ps(16, '×',           388, 55, MID,'left','top');
 
-  // Title (Figma: x=102,y=156,w=206)
-  J25('High Scores', W/2, 156, DARK,'center','top');
+  // Title — 16px
+  ps(16, 'High Scores', W/2, 156, DARK,'center','top');
 
   // Panel (Figma: rounded-rect x=30,y=205,w=356,h=628)
   drawPanel(27, 201, 362, 636);
@@ -501,9 +500,9 @@ function drawHighScores() {
   const ORDS=['1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th'];
   for(let i=0;i<Math.min(10,gs.highScores.length);i++) {
     const hs=gs.highScores[i], ly=241+i*28;
-    J25(ORDS[i],               46,  ly, DARK,'left','top');
-    J25(hs.name.slice(0,8),    110, ly, DARK,'left','top');
-    J25(pad6(hs.score),        271, ly, DARK,'left','top');
+    J25(ORDS[i],                46,  ly, DARK,'left','top');
+    ps(12, hs.name.slice(0,8), 110, ly, DARK,'left','top');
+    ps(12, pad6(hs.score),     271, ly, DARK,'left','top');
   }
 
   // Separator patterns (Figma: patterns at y=599 and y=698)
@@ -517,9 +516,9 @@ function drawHighScores() {
   const pIdx=gs.highScores.findIndex(h=>h.name===gs.playerName);
   if(pIdx>=0) {
     const rank=pIdx+1, suf=rank===1?'st':rank===2?'nd':rank===3?'rd':'th';
-    J25(rank+suf,                          46,  658, DARK,'left','top');
-    J25(gs.playerName.slice(0,8),          110, 658, DARK,'left','top');
-    J25(pad6(gs.highScores[pIdx].score),   271, 658, DARK,'left','top');
+    J25(rank+suf,                              46,  658, DARK,'left','top');
+    ps(9, gs.playerName.slice(0,8),           110, 658, DARK,'left','top');
+    ps(9, pad6(gs.highScores[pIdx].score),    271, 658, DARK,'left','top');
   }
 
   // Button (Figma: frame x=131,y=745)
